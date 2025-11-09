@@ -1,0 +1,40 @@
+name: Multi-Platform Matrix Build (58f7332)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: Build for Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ['3.9', '3.10', '3.11']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: matrix-58f7332
+        run: echo "Building for OS=${{ matrix.os }}, Python=${{ matrix.python-version }}"
+
+      - name: Generate build artifact
+        run: |
+          echo "This is a build artifact for OS=${{ matrix.os }}, Python=${{ matrix.python-version }}" > build-info.txt
+          echo "Timestamp: $(date)" >> build-info.txt
+          echo "Build ID: 58f7332-${{ matrix.os }}-${{ matrix.python-version }}" >> build-info.txt
+          cat build-info.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-58f7332-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: build-info.txt
