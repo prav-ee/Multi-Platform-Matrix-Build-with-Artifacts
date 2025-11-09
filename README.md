@@ -5,5 +5,6 @@
 
 This repository demonstrates a GitHub Actions workflow that builds and uploads artifacts across multiple platforms and Python versions.
 
-- Author: Your Name
-- Email: your.email@example.com
+- Author: Your Name Praveen M K
+- Email: 22f3000299@ds.study.iitm.ac.in
+
